@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ShopSphere | Everything You Need, All in One Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@600;700&family=Material+Symbols+Outlined:wght@400;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ---------- Design tokens (from Figma) ---------- */
+    :root {
+      --navy: #172554;
+      --orange: #ff8a00;
+      --ink: #0b1c30;
+      --body: #38485d;
+      --border: #e2e8f0;
+      --input-border: #cbd5e1;
+      --surface: #f8fafc;
+      --lavender: #eff0ff;
+      --peach: #ffede3;
+      --brown: #6f3900;
+      --white: #ffffff;
+      --shadow-card: 0 1px 1px rgba(0, 0, 0, 0.05);
+      --shadow-hero: 0px 4px 6px -1px rgba(0, 0, 0, 0.1), 0px 2px 4px -2px rgba(0, 0, 0, 0.1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button, input { font-family: inherit; }
+
+    .material-symbols-outlined {
+      font-family: "Material Symbols Outlined";
+      font-weight: 600;
+      font-style: normal;
+      font-size: 18px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: "liga";
+      font-feature-settings: "liga";
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    .poppins { font-family: "Poppins", sans-serif; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; width: 100%; }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 0;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+      line-height: 20px;
+      border-radius: 10px;
+      transition: transform .15s ease, opacity .15s ease, background-color .15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: .92; transform: translateY(-1px); }
+    .btn:focus-visible { outline: 3px solid rgba(23, 37, 84, .35); outline-offset: 2px; }
+    .btn-primary { background: var(--navy); color: var(--white); padding: 12px 24px; }
+    .btn-accent  { background: var(--orange); color: var(--navy); padding: 12px 24px; }
+    .btn-small   { font-size: 12px; letter-spacing: .25px; padding: 10px 16px; line-height: 16px; width: 100%; }
+
+    /* ---------- Header ---------- */
+    .site-header {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .header-inner {
+      height: 80px;
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand-mark .material-symbols-outlined { font-size: 18px; }
+    .brand-name {
+      font-family: "Poppins", sans-serif;
+      font-weight: 600;
+      font-size: 24px;
+      letter-spacing: -.6px;
+      color: var(--navy);
+      line-height: 32px;
+    }
+    .primary-nav { display: flex; gap: 24px; align-items: center; flex-shrink: 0; }
+    .primary-nav a {
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--body);
+      white-space: nowrap;
+    }
+    .primary-nav a[aria-current="page"] { color: var(--ink); }
+    .primary-nav a:hover { color: var(--navy); }
+
+    .search {
+      flex: 1 1 0;
+      max-width: 448px;
+      min-width: 0;
+      position: relative;
+    }
+    .search input {
+      width: 100%;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 16px 0 40px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+    .search input::placeholder { color: var(--body); }
+    .search input:focus { border-color: var(--navy); }
+    .search .material-symbols-outlined {
+      position: absolute;
+      left: 12px;
+      top: 11px;
+      color: var(--body);
+      font-size: 18px;
+      pointer-events: none;
+    }
+
+    .header-actions { display: flex; gap: 16px; align-items: center; flex-shrink: 0; }
+    .cart-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .cart-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 20px;
+      height: 20px;
+      padding: 0 6px;
+      border-radius: 9999px;
+      background: var(--orange);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 20px;
+      text-align: center;
+      letter-spacing: .3px;
+    }
+    .signin-btn { padding: 8px 16px; font-size: 14px; }
+
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+    }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 64px 0 65px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-copy {
+      grid-column: 1 / span 6;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .hero h1 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 48px;
+      line-height: 56px;
+      letter-spacing: -.75px;
+      color: var(--navy);
+      margin: 0;
+    }
+    .hero-copy p {
+      margin: 0;
+      font-size: 16px;
+      line-height: 26px;
+      color: var(--body);
+      max-width: 656px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+    .trust-cues {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 24px;
+      align-items: center;
+      padding-top: 8px;
+    }
+    .trust-cue { display: flex; gap: 4px; align-items: center; font-size: 12px; color: var(--body); }
+    .trust-cue img { width: 16px; height: 16px; }
+
+    .hero-visual {
+      grid-column: 7 / span 6;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-hero);
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 420px;
+      object-fit: cover;
+    }
+
+    /* ---------- Section headings ---------- */
+    .section { padding: 64px 0; }
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 65px 0;
+    }
+    .section-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 32px; }
+    .section-head h2 {
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: -.5px;
+      color: var(--navy);
+      margin: 0;
+    }
+    .section-head p { margin: 0; font-size: 14px; line-height: 22px; color: var(--body); }
+    .section-alt .section-head p { font-size: 16px; line-height: 26px; }
+
+    /* ---------- Categories ---------- */
+    .category-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .category-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .category-card:hover { transform: translateY(-2px); box-shadow: 0 8px 16px rgba(23, 37, 84, .08); }
+    .category-card .thumb { height: 176px; background: var(--surface); overflow: hidden; }
+    .category-card .thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .category-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .category-body h3 {
+      margin: 0;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      letter-spacing: -.1px;
+      color: var(--ink);
+    }
+    .category-meta { display: flex; justify-content: space-between; align-items: center; }
+    .pill {
+      background: var(--lavender);
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .25px;
+      line-height: 16px;
+      padding: 6px 12px;
+      border-radius: 6px;
+    }
+    .category-meta img { width: 16px; height: 16px; }
+
+    /* ---------- Featured products ---------- */
+    .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+    .product-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .product-media {
+      position: relative;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 1 / 1;
+    }
+    .product-media img { width: 100%; height: 100%; object-fit: cover; }
+    .discount {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      background: var(--peach);
+      color: var(--brown);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .3px;
+      line-height: 14px;
+      padding: 4px 10px;
+      border-radius: 9999px;
+    }
+    .wishlist {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 36px;
+      height: 36px;
+      border-radius: 9999px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .wishlist img { width: 16px; height: 16px; }
+    .product-info { display: flex; flex-direction: column; gap: 4px; }
+    .rating { display: flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; letter-spacing: .25px; color: var(--ink); line-height: 16px; }
+    .rating img { width: 16px; height: 16px; }
+    .product-name { margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--ink); }
+    .price-row { display: flex; align-items: baseline; gap: 8px; padding-top: 4px; }
+    .price { font-weight: 600; font-size: 18px; line-height: 26px; letter-spacing: -.1px; color: var(--navy); }
+    .price-old { font-size: 12px; line-height: 18px; color: var(--body); text-decoration: line-through; }
+    .product-card .btn { margin-top: auto; }
+    .product-card .btn img { width: 16px; height: 16px; }
+
+    /* ---------- Promo banner ---------- */
+    .promo { padding: 64px 24px; background: var(--white); }
+    .promo-card {
+      max-width: 1280px;
+      margin: 0 auto;
+      background: var(--navy);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      min-height: 320px;
+    }
+    .promo-copy {
+      grid-column: 1 / span 6;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+    .promo-copy h2 {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: -.5px;
+      color: var(--white);
+    }
+    .promo-copy p { margin: 0; font-size: 16px; line-height: 26px; color: var(--lavender); }
+    .promo-copy .btn { align-self: flex-start; margin-top: 8px; }
+    .promo-media { grid-column: 7 / span 6; height: 320px; overflow: hidden; }
+    .promo-media img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ---------- Why choose ---------- */
+    .feature-grid { display: flex; gap: 24px; justify-content: center; }
+    .feature-card {
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .feature-icon.lavender { background: var(--lavender); color: var(--navy); }
+    .feature-icon.peach    { background: var(--peach);    color: var(--brown); }
+    .feature-icon .material-symbols-outlined { font-size: 24px; }
+    .feature-card h3 {
+      margin: 0 0 4px;
+      font-weight: 600;
+      font-size: 18px;
+      line-height: 26px;
+      letter-spacing: -.1px;
+      color: var(--ink);
+    }
+    .feature-card p { margin: 0; font-size: 14px; line-height: 22px; color: var(--body); }
+
+    /* ---------- Reviews ---------- */
+    .review-grid { display: flex; gap: 24px; justify-content: center; align-items: stretch; }
+    .review-card {
+      flex: 1 1 0;
+      min-width: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .reviewer { display: flex; align-items: center; gap: 16px; }
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+      background: var(--lavender);
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .reviewer h3 { margin: 0; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--ink); }
+    .reviewer span { font-size: 12px; line-height: 18px; color: var(--body); }
+    .stars { display: flex; gap: 4px; align-items: center; }
+    .stars img { width: 16px; height: 16px; }
+    .review-card blockquote { margin: 0; font-size: 14px; line-height: 22px; color: var(--body); }
+
+    /* ---------- Newsletter ---------- */
+    .newsletter {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 65px 24px 64px;
+      text-align: center;
+    }
+    .newsletter-inner { max-width: 768px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+    .newsletter h2 {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      font-weight: 700;
+      font-size: 36px;
+      line-height: 44px;
+      letter-spacing: -.5px;
+      color: var(--navy);
+    }
+    .newsletter > .newsletter-inner > p { margin: 0; font-size: 16px; line-height: 26px; color: var(--body); }
+    .subscribe-form {
+      width: 100%;
+      max-width: 512px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 8px;
+      text-align: left;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 12px; font-weight: 600; color: var(--ink); }
+    .field input {
+      width: 100%;
+      background: var(--white);
+      border: 1px solid var(--input-border);
+      border-radius: 10px;
+      padding: 15px 17px;
+      font-size: 14px;
+      color: var(--ink);
+      outline: none;
+    }
+    .field input::placeholder { color: var(--body); }
+    .field input:focus { border-color: var(--navy); box-shadow: 0 0 0 3px rgba(23, 37, 84, .12); }
+    .subscribe-form .btn-accent { width: 100%; padding: 14px 24px; margin-top: 4px; }
+    .form-status {
+      margin: 4px 0 0;
+      font-size: 14px;
+      min-height: 20px;
+      text-align: center;
+    }
+    .form-status.success { color: #166534; }
+    .form-status.error   { color: #b91c1c; }
+
+    /* ---------- Footer ---------- */
+    .site-footer { background: var(--navy); padding: 64px 0 32px; color: var(--lavender); }
+    .footer-grid {
+      display: flex;
+      gap: 32px;
+      justify-content: center;
+      border-bottom: 1px solid rgba(255, 255, 255, .2);
+      padding-bottom: 33px;
+    }
+    .footer-col { flex: 1 1 0; min-width: 0; }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; padding-bottom: 52px; }
+    .footer-brand .brand { }
+    .footer-brand .brand-mark { background: var(--orange); color: var(--navy); }
+    .footer-brand .brand-name { color: var(--white); letter-spacing: -.25px; }
+    .footer-brand p { margin: 0; max-width: 320px; font-size: 14px; line-height: 22px; color: var(--lavender); }
+    .footer-col h3 { margin: 0 0 8px; font-weight: 600; font-size: 16px; line-height: 24px; color: var(--white); padding-bottom: 4px; }
+    .footer-col ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+    .footer-col a { font-size: 14px; line-height: 22px; color: var(--lavender); }
+    .footer-col a:hover { color: var(--white); text-decoration: underline; }
+    .footer-bottom { padding-top: 24px; font-size: 12px; line-height: 18px; color: var(--lavender); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy);
+      color: var(--white);
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1200px) {
+      .primary-nav { gap: 18px; }
+      .search { max-width: 280px; }
+    }
+
+    @media (max-width: 1024px) {
+      .header-inner { gap: 20px; }
+      .primary-nav, .search { display: none; }
+      .menu-toggle { display: flex; }
+      .mobile-nav-open .primary-nav {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+        padding: 16px 24px;
+        gap: 16px;
+      }
+      .mobile-nav-open .search {
+        display: block;
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        max-width: none;
+        padding: 0 24px;
+        margin-top: 0;
+      }
+      .mobile-nav-open .search { top: 230px; background: var(--white); padding-bottom: 16px; }
+      .header-inner { position: relative; }
+
+      .hero-copy { grid-column: 1 / -1; }
+      .hero-visual { grid-column: 1 / -1; }
+      .hero-visual img { height: 360px; }
+      .hero h1 { font-size: 40px; line-height: 48px; }
+
+      .category-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .product-grid  { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+      .promo-copy { grid-column: 1 / -1; padding: 40px; }
+      .promo-media { grid-column: 1 / -1; height: 260px; }
+
+      .feature-grid { flex-wrap: wrap; }
+      .feature-card { flex: 1 1 calc(50% - 12px); }
+
+      .review-grid { flex-wrap: wrap; }
+      .review-card { flex: 1 1 calc(50% - 12px); }
+      .review-card:last-child { flex: 1 1 100%; }
+
+      .footer-grid { flex-wrap: wrap; }
+      .footer-brand { flex: 1 1 100%; padding-bottom: 24px; }
+      .footer-col { flex: 1 1 calc(50% - 16px); }
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 48px 0; }
+      .section-alt, .newsletter { padding: 48px 0; }
+      .newsletter { padding-left: 24px; padding-right: 24px; }
+      .section-head h2, .promo-copy h2, .newsletter h2 { font-size: 30px; line-height: 38px; }
+      .hero { padding: 40px 0 48px; }
+      .hero h1 { font-size: 34px; line-height: 42px; }
+      .hero-visual img { height: 280px; }
+      .promo { padding: 40px 16px; }
+      .promo-copy { padding: 32px 24px; }
+      .promo-copy h2 { font-size: 28px; line-height: 36px; }
+
+      .category-grid { grid-template-columns: 1fr; }
+      .product-grid  { grid-template-columns: 1fr; }
+      .feature-card, .review-card { flex: 1 1 100%; }
+      .footer-col { flex: 1 1 100%; }
+      .footer-brand { flex: 1 1 100%; }
+      .trust-cues { gap: 8px 16px; }
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .header-inner { height: 72px; }
+      .brand-name { font-size: 20px; line-height: 28px; }
+      .signin-btn { padding: 8px 12px; }
+      .hero h1 { font-size: 30px; line-height: 38px; }
+      .hero-ctas .btn { flex: 1 1 100%; }
+      .product-card { padding: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ Header / Navigation Bar ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="ShopSphere home">
+        <span class="brand-mark"><span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span></span>
+        <span class="brand-name">ShopSphere</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="#" aria-current="page">Home</a>
+        <a href="#products">Shop</a>
+        <a href="#categories">Categories</a>
+        <a href="#why">About Us</a>
+        <a href="#newsletter">Contact</a>
+      </nav>
+
+      <div class="search" role="search">
+        <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        <input type="search" aria-label="Search products" placeholder="Search products, brands and more..." />
+      </div>
+
+      <div class="header-actions">
+        <button class="cart-btn" type="button" aria-label="Shopping cart, 2 items">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_cart</span>
+          <span class="cart-badge">2</span>
+        </button>
+        <a class="btn btn-primary signin-btn" href="#">Sign In</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" id="menuToggle">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ Hero ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Everything You Need,<br />All in One Place.</h1>
+          <p>Discover quality products, explore amazing collections and enjoy a seamless online shopping experience with ShopSphere.</p>
+          <div class="hero-ctas">
+            <a class="btn btn-primary" href="#products">Explore Products</a>
+            <a class="btn btn-accent" href="#products">Shop Now</a>
+          </div>
+          <div class="trust-cues">
+            <div class="trust-cue"><img src="assets/d48b1556f7942a91.svg" alt="" />14-Day Easy Returns</div>
+            <div class="trust-cue"><img src="assets/74b09b15afdba0c3.svg" alt="" />Pan-India Delivery</div>
+            <div class="trust-cue"><img src="assets/00a75866cd999e62.svg" alt="" />Secure Checkout</div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="assets/c072d16d40823ebb.png" alt="Curated collection of ShopSphere wireless headphones, smartwatch, running sneakers, and everyday accessories" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Categories ============ -->
+    <section class="section" id="categories" aria-labelledby="categories-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="categories-title">Shop by Category</h2>
+          <p>Browse curated collections across our most popular departments.</p>
+        </div>
+
+        <div class="category-grid">
+          <a class="category-card" href="#categories">
+            <div class="thumb"><img src="assets/d964856704c7c117.png" alt="Electronics category featuring headphones and smartwatch" /></div>
+            <div class="category-body">
+              <h3>Electronics</h3>
+              <div class="category-meta">
+                <span class="pill">Explore</span>
+                <img src="assets/8fe68a7478ce3cc8.svg" alt="" />
+              </div>
+            </div>
+          </a>
+          <a class="category-card" href="#categories">
+            <div class="thumb"><img src="assets/a06303dc04af62a0.png" alt="Fashion category featuring modern outerwear and sneakers" /></div>
+            <div class="category-body">
+              <h3>Fashion</h3>
+              <div class="category-meta">
+                <span class="pill">Explore</span>
+                <img src="assets/8fe68a7478ce3cc8.svg" alt="" />
+              </div>
+            </div>
+          </a>
+          <a class="category-card" href="#categories">
+            <div class="thumb"><img src="assets/abd7573d4aee45f3.png" alt="Accessories category featuring backpack, watch, and sunglasses" /></div>
+            <div class="category-body">
+              <h3>Accessories</h3>
+              <div class="category-meta">
+                <span class="pill">Explore</span>
+                <img src="assets/8fe68a7478ce3cc8.svg" alt="" />
+              </div>
+            </div>
+          </a>
+          <a class="category-card" href="#categories">
+            <div class="thumb"><img src="assets/f0be4abb418d4396.png" alt="Home Essentials category featuring smart LED lamp and deskware" /></div>
+            <div class="category-body">
+              <h3>Home Essentials</h3>
+              <div class="category-meta">
+                <span class="pill">Explore</span>
+                <img src="assets/8fe68a7478ce3cc8.svg" alt="" />
+              </div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Featured Products ============ -->
+    <section class="section-alt" id="products" aria-labelledby="products-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="products-title">Featured Products</h2>
+          <p>Explore our handpicked collection of popular products.</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/089f67b7d3d770cc.png" alt="Wireless Headphones" />
+              <span class="discount">25% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Wireless Headphones to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.7</div>
+              <h3 class="product-name">Wireless Headphones</h3>
+              <div class="price-row"><span class="price">₹1,499</span><span class="price-old">₹1,999</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/1aafaa31ee77891a.png" alt="Smart Watch" />
+              <span class="discount">29% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Smart Watch to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.6</div>
+              <h3 class="product-name">Smart Watch</h3>
+              <div class="price-row"><span class="price">₹1,999</span><span class="price-old">₹2,799</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/8971f9d593650b71.png" alt="Bluetooth Speaker" />
+              <span class="discount">23% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Bluetooth Speaker to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.5</div>
+              <h3 class="product-name">Bluetooth Speaker</h3>
+              <div class="price-row"><span class="price">₹999</span><span class="price-old">₹1,299</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/fe2d8dad16bd36b3.png" alt="Mechanical Keyboard" />
+              <span class="discount">20% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Mechanical Keyboard to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.8</div>
+              <h3 class="product-name">Mechanical Keyboard</h3>
+              <div class="price-row"><span class="price">₹799</span><span class="price-old">₹999</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/247fe7e502ee1fa7.png" alt="Running Sneakers" />
+              <span class="discount">25% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Running Sneakers to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.6</div>
+              <h3 class="product-name">Running Sneakers</h3>
+              <div class="price-row"><span class="price">₹1,799</span><span class="price-old">₹2,399</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/1a986e01766e657a.png" alt="Backpack" />
+              <span class="discount">24% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Backpack to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.7</div>
+              <h3 class="product-name">Backpack</h3>
+              <div class="price-row"><span class="price">₹1,299</span><span class="price-old">₹1,699</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/a496ddbe50a59f2d.png" alt="Smart LED Lamp" />
+              <span class="discount">22% OFF</span>
+              <button class="wishlist" type="button" aria-label="Add Smart LED Lamp to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.5</div>
+              <h3 class="product-name">Smart LED Lamp</h3>
+              <div class="price-row"><span class="price">₹699</span><span class="price-old">₹899</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+
+          <article class="product-card">
+            <div class="product-media">
+              <img src="assets/6fd0ac49fb73c655.png" alt="Wireless Mouse" />
+              <button class="wishlist" type="button" aria-label="Add Wireless Mouse to wishlist"><img src="assets/bbff593401dd6aa3.svg" alt="" /></button>
+            </div>
+            <div class="product-info">
+              <div class="rating"><img src="assets/d60aa67a38087e3f.svg" alt="" />4.4</div>
+              <h3 class="product-name">Wireless Mouse</h3>
+              <div class="price-row"><span class="price">₹499</span></div>
+            </div>
+            <button class="btn btn-primary btn-small" type="button"><img src="assets/635ec9c1f7e46f1f.svg" alt="" />Add to Cart</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Promotional Banner ============ -->
+    <section class="promo" aria-label="Promotion">
+      <div class="promo-card">
+        <div class="promo-copy">
+          <h2>Upgrade Your<br />Everyday Shopping.</h2>
+          <p>Find the products you love at prices you'll appreciate.</p>
+          <a class="btn btn-accent" href="#products">Discover More</a>
+        </div>
+        <div class="promo-media">
+          <img src="assets/eb3c2468c9195df1.png" alt="Curated everyday electronics and packaged ShopSphere order" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Why Choose ShopSphere ============ -->
+    <section class="section-alt" id="why" aria-labelledby="why-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="why-title">Why Choose ShopSphere?</h2>
+          <p>Built around clarity, dependable quality, and transparent value.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon lavender"><span class="material-symbols-outlined" aria-hidden="true">verified</span></div>
+            <div>
+              <h3>Quality Products</h3>
+              <p>Carefully selected products.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon peach"><span class="material-symbols-outlined" aria-hidden="true">sell</span></div>
+            <div>
+              <h3>Affordable Prices</h3>
+              <p>Great value for every purchase.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon lavender"><span class="material-symbols-outlined" aria-hidden="true">touch_app</span></div>
+            <div>
+              <h3>Easy Shopping</h3>
+              <p>Simple and convenient shopping experience.</p>
+            </div>
+          </article>
+          <article class="feature-card">
+            <div class="feature-icon peach"><span class="material-symbols-outlined" aria-hidden="true">lock</span></div>
+            <div>
+              <h3>Secure Ordering</h3>
+              <p>A smooth and reliable order process.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Customer Reviews ============ -->
+    <section class="section" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head">
+          <h2 id="reviews-title">What Our Customers Say</h2>
+          <p>Illustrative sample testimonials showcasing the ShopSphere experience.</p>
+        </div>
+
+        <div class="review-grid">
+          <figure class="review-card" style="margin:0">
+            <div class="reviewer">
+              <div class="avatar"><img src="assets/793701aa0fa8c065.png" alt="Priya Sharma" /></div>
+              <div>
+                <h3>Priya Sharma</h3>
+                <span>Sample Testimonial</span>
+              </div>
+            </div>
+            <div class="stars" aria-label="5 out of 5 stars">
+              <img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" />
+            </div>
+            <blockquote>"Ordered the Wireless Headphones and Smart LED Lamp together. The packaging was neat, delivery arrived on time, and the audio clarity is great for the price."</blockquote>
+          </figure>
+
+          <figure class="review-card" style="margin:0">
+            <div class="reviewer">
+              <div class="avatar"><img src="assets/0d429b997b09765c.png" alt="Rohan Mehta" /></div>
+              <div>
+                <h3>Rohan Mehta</h3>
+                <span>Sample Testimonial</span>
+              </div>
+            </div>
+            <div class="stars" aria-label="5 out of 5 stars">
+              <img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" />
+            </div>
+            <blockquote>"Finding products without cluttered popups makes a big difference. Checkout was straightforward, and the Mechanical Keyboard feels solid for daily work."</blockquote>
+          </figure>
+
+          <figure class="review-card" style="margin:0">
+            <div class="reviewer">
+              <div class="avatar"><img src="assets/d9905b57db5193b3.png" alt="Ananya Iyer" /></div>
+              <div>
+                <h3>Ananya Iyer</h3>
+                <span>Sample Testimonial</span>
+              </div>
+            </div>
+            <div class="stars" aria-label="4.5 out of 5 stars">
+              <img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/d60aa67a38087e3f.svg" alt="" /><img src="assets/a38ce329b80b0a36.svg" alt="" />
+            </div>
+            <blockquote>"Love the clean layout and transparent pricing. The Backpack fits my laptop comfortably and looks sharp for daily commutes."</blockquote>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Newsletter / Form ============ -->
+    <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title">
+      <div class="newsletter-inner">
+        <h2 id="newsletter-title">Stay Updated with ShopSphere</h2>
+        <p>Subscribe to receive updates about new arrivals, offers and exciting collections.</p>
+
+        <form class="subscribe-form" id="subscribeForm" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" placeholder="Your full name" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" placeholder="Enter your email address" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" type="tel" placeholder="Your phone number" autocomplete="tel" required />
+          </div>
+          <button class="btn btn-accent" type="submit" id="submitBtn">Subscribe</button>
+          <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ Footer ============ -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col footer-brand">
+          <a class="brand" href="#" aria-label="ShopSphere home">
+            <span class="brand-mark"><span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span></span>
+            <span class="brand-name">ShopSphere</span>
+          </a>
+          <p>Making online shopping simple, convenient and enjoyable.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#products">Shop</a></li>
+            <li><a href="#why">About Us</a></li>
+            <li><a href="#newsletter">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Customer Support</h3>
+          <ul>
+            <li><a href="#">Help Center</a></li>
+            <li><a href="#">Shipping Information</a></li>
+            <li><a href="#">Returns and Refunds</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Follow Us</h3>
+          <ul>
+            <li><a href="#">Instagram</a></li>
+            <li><a href="#">Facebook</a></li>
+            <li><a href="#">YouTube</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">© 2026 ShopSphere. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ---------- Mobile menu ---------- */
+    (function () {
+      var toggle = document.getElementById('menuToggle');
+      var header = document.getElementById('siteHeader');
+      toggle.addEventListener('click', function () {
+        var open = header.classList.toggle('mobile-nav-open');
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+
+    /* ---------- Form -> Google Apps Script ---------- */
+    (function () {
+      var SCRIPT_URL = "https://script.google.com/macros/s/AKfycby3fDrWnOeNx_Kgi9IfjsGISKKdUa19ekcWeGh3eFlToKyyf6hi4tio92vchSCFlHxFYg/exec";
+
+      var form = document.getElementById('subscribeForm');
+      var submitBtn = document.getElementById('submitBtn');
+      var status = document.getElementById('formStatus');
+      var toast = document.getElementById('toast');
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(function () { toast.classList.remove('show'); }, 3000);
+      }
+
+      function showSuccess() {
+        status.textContent = "Thanks for subscribing! We'll keep you updated.";
+        status.className = 'form-status success';
+        form.reset();
+        showToast('Subscribed successfully');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
+      }
+
+      function showError() {
+        status.textContent = 'Something went wrong. Please try again.';
+        status.className = 'form-status error';
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Subscribe';
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        var name = document.getElementById('name').value.trim();
+        var email = document.getElementById('email').value.trim();
+        var phone = document.getElementById('phone').value.trim();
+
+        if (!name || !email || !phone) {
+          status.textContent = 'Please fill in your name, email and phone.';
+          status.className = 'form-status error';
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Subscribing...';
+        status.textContent = '';
+        status.className = 'form-status';
+
+        var url = SCRIPT_URL + "?" + new URLSearchParams({ name: name, email: email, phone: phone });
+
+        // Opaque request: works from file:// without a local server.
+        fetch(url, { method: "GET", mode: "no-cors" })
+          .then(function () { showSuccess(); })
+          .catch(function () { showError(); });
+      });
+    })();
+  </script>
+</body>
+</html>
